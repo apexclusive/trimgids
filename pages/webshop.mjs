@@ -43,7 +43,6 @@ function productSchema(items) {
       name: p.title,
       description: p.description,
       brand: { '@type': 'Brand', name: (p.brand || 'TrimGids keuze') },
-      aggregateRating: { '@type': 'AggregateRating', ratingValue: p.rating, reviewCount: p.reviewCount },
       offers: { '@type': 'Offer', priceCurrency: 'EUR', price: p.price, availability: 'https://schema.org/InStock', url: p.affiliateUrl, priceValidUntil: '2026-12-31' },
       url: 'https://www.trimgids.nl/webshop#p-' + p.id,
       image: p.image || undefined
@@ -56,7 +55,6 @@ function cardHtml(p) {
   return `<article class="p-card" id="p-${p.id}">` +
     (p.badge ? '<span class="b">' + p.badge + '</span>' : '') +
     '<h3>' + p.title + '</h3>' +
-    '<div class="stars">⭐ ' + p.rating.toFixed(1) + ' (' + p.reviewCount + ' reviews)</div>' +
     '<p>' + p.description + '</p>' +
     '<div class="who">👤 ' + p.forWho + '</div>' +
     '<div class="p-buy"><div class="price">€ ' + p.price.toFixed(2).replace('.', ',') + ' <small>incl. verzending bij partner*</small></div>' +
@@ -105,7 +103,7 @@ export async function webshopPage() {
   </div>
   <div class="shop-sort">
     <span>Sorteer:</span>
-    <select id="sort"><option value="recommended">Aanbevolen</option><option value="price-asc">Prijs laag → hoog</option><option value="price-desc">Prijs hoog → laag</option><option value="rating">Best beoordeeld</option></select>
+    <select id="sort"><option value="recommended">Aanbevolen</option><option value="price-asc">Prijs laag → hoog</option><option value="price-desc">Prijs hoog → laag</option></select>
     <span id="count">${items.length} product(en) — server-gerenderd</span>
   </div>
   <noscript><div class="shop-empty" style="margin-bottom:14px">💡 Schakel JavaScript in om te filteren en sorteren; alle producten zijn hieronder al zichtbaar.</div></noscript>
@@ -146,7 +144,6 @@ export async function webshopPage() {
       card.className = 'p-card';
       card.innerHTML = (p.badge ? '<span class="b">' + p.badge + '</span>' : '') +
         '<h3>' + p.title + '</h3>' +
-        '<div class="stars">⭐ ' + p.rating.toFixed(1) + ' (' + p.reviewCount + ' reviews)</div>' +
         '<p>' + p.description + '</p>' +
         '<div class="who">👤 ' + p.forWho + '</div>' +
         '<div class="p-buy"><div class="price">€ ' + p.price.toFixed(2).replace('.', ',') + ' <small>incl. verzending bij partner*</small></div>' +

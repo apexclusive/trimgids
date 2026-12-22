@@ -70,25 +70,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   dom.window.close();
 }
 
-/* ---------- Aanbiederprofiel: 5-sterren Baasjescijfer (0-10 intern) ---------- */
+/* ---------- Plaatspagina zonder eigen vermeldingen ---------- */
 {
-  const html = await (await fetch(`${BASE}/trimsalon/utrecht/pomeriaan/trimsalon-utrecht-2376`)).text();
-  const dom = new JSDOM(html, { runScripts: 'dangerously', resources: 'usable', url: `${BASE}/trimsalon/utrecht/pomeriaan/trimsalon-utrecht-2376`, pretendToBeVisual: true });
-  await sleep(650);
-  const d = dom.window.document;
-  const btns = d.querySelectorAll('.star-btn');
-  ok(btns.length === 5, 'Profiel: 5-sterren-kiezer (1-5) met ' + btns.length + ' knoppen');
-  const hidden = d.getElementById('rating-input');
-  ok(hidden && Number(hidden.value) === 8, 'Profiel: intern 0-10 bewaard (8/10 gemapt naar 4 sterren)');
-  if (btns.length === 5) {
-    const last = btns[4];
-    last.click();
-    ok(Number(hidden.value) === 10, 'Profiel: 5 sterren klikken -> 10/10 intern');
-    const on = d.querySelectorAll('.star-btn.on').length;
-    ok(on === 5, `Profiel: sterren-highlight werkt (${on}/5 actief)`);
-  }
-  ok(html.includes('uitslag: je score wordt 5-sterren') || html.includes('Hoe werkt het Baasjescijfer'), 'Profiel: uitlegblok aanwezig');
-  dom.window.close();
+  const old = await fetch(`${BASE}/trimsalon/utrecht/pomeriaan/trimsalon-utrecht-2376`, { redirect: 'manual' });
+  ok(old.status === 301 && old.headers.get('location') === '/trimsalon/utrecht', 'Oud profiel: 301 naar plaatspagina');
+  const html = await (await fetch(`${BASE}/trimsalon/utrecht`)).text();
+  ok(html.includes('id="live-form"'), 'Plaats: live zoeken aanwezig');
+  ok(html.includes('content="noindex, follow"'), 'Plaats zonder vermeldingen: noindex');
 }
 
 console.log(failures ? `\nDESIGN TEST: ${failures} faal/falen` : '\nDESIGN TEST: ALLES GROEN');
