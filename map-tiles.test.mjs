@@ -32,7 +32,7 @@ console.log('\n[1] Leaflet is lokaal ge-vendord en wordt geserveerd');
 
 console.log('\n[2] Elke kaart-pagina laadt Leaflet CSS + JS vóór nl-map.js');
 {
-  for (const p of ['/kaart', '/trimsalon']) {
+  for (const p of ['/kaart']) {
     const html = await (await pageFetch(p)).text();
     const li = html.indexOf('leaflet.js');
     const ni = html.indexOf('nl-map.js');

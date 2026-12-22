@@ -55,7 +55,7 @@ export function communityPage() {
   <div class="grid g3">
     <div class="card"><h3>🐕‍🦺 Diensthonden & interviews</h3><p>Alles over blindegeleide- en politiehonden, training en wat er na de carrière gebeurt.</p><p style="margin-top:10px"><a class="btn ghost" href="/hulphonden" style="padding:9px 16px;font-size:13.5px">Lees de gids →</a></p></div>
     <div class="card"><h3>🐾 Fokkers & aankoop</h3><p>Erkend vs niet-erkend, de 12 vragen en per ras de valkuilen.</p><p style="margin-top:10px"><a class="btn ghost" href="/fokkers" style="padding:9px 16px;font-size:13.5px">Naar de Fokkersgids →</a></p></div>
-    <div class="card"><h3>🗺️ Vind een aanbieder</h3><p>De ontdekkingskaart toont 2.900+ geverifieerde aanbieders in heel Nederland.</p><p style="margin-top:10px"><a class="btn ghost" href="/kaart" style="padding:9px 16px;font-size:13.5px">Open de kaart →</a></p></div>
+    <div class="card"><h3>🗺️ Vind een aanbieder</h3><p>De ontdekkingskaart toont wandelplekken en hondvriendelijke locaties.</p><p style="margin-top:10px"><a class="btn ghost" href="/kaart" style="padding:9px 16px;font-size:13.5px">Open de kaart →</a></p></div>
   </div>
 </section>
 
